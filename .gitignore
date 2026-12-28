@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# uv / venv
+.venv/
+uv.lock.bak
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+secrets/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Test / coverage / caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.hypothesis/
+coverage.xml
+
+# Runtime
+*.log
+redline.docx
+/tmp/

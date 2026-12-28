@@ -1,0 +1,18 @@
+# Documentation only — GitHub Actions are disabled in this portfolio.
+# Commands the owner would run locally / in CI if enabled:
+#
+#   uv sync --all-extras
+#   uv run ruff check .
+#   uv run ruff format --check .
+#   uv run mypy
+#   uv run pytest
+#   uv run alembic check
+#
+name: ci-docs
+on:
+  workflow_dispatch:
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Actions disabled; see comments above."
