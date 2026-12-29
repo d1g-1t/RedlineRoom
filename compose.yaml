@@ -1,0 +1,94 @@
+name: redlineroom
+
+services:
+  postgres:
+    image: postgres:18.6
+    environment:
+      POSTGRES_USER: ${RR_POSTGRES_USER:-redline}
+      POSTGRES_PASSWORD: ${RR_POSTGRES_PASSWORD:-redline-dev-change-me}
+      POSTGRES_DB: ${RR_POSTGRES_DB:-redline_room}
+    ports:
+      - "${POSTGRES_HOST_PORT:-55488}:5432"
+    volumes:
+      # Postgres 18+ expects the mount at /var/lib/postgresql (not .../data)
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}",
+        ]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  app1:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      INSTANCE_ID: app1
+      # Built only from RR_* so host POSTGRES_* from other projects cannot leak in.
+      DATABASE_URL: postgresql+asyncpg://${RR_POSTGRES_USER:-redline}:${RR_POSTGRES_PASSWORD:-redline-dev-change-me}@postgres:5432/${RR_POSTGRES_DB:-redline_room}
+      ENV: ${ENV:-dev}
+    ports:
+      - "${APP1_HOST_PORT:-8181}:8080"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz')\"",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+    command:
+      ["redline-room", "serve", "--host", "0.0.0.0", "--port", "8080", "--instance-id", "app1"]
+
+  app2:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      INSTANCE_ID: app2
+      DATABASE_URL: postgresql+asyncpg://${RR_POSTGRES_USER:-redline}:${RR_POSTGRES_PASSWORD:-redline-dev-change-me}@postgres:5432/${RR_POSTGRES_DB:-redline_room}
+      ENV: ${ENV:-dev}
+    ports:
+      - "${APP2_HOST_PORT:-8182}:8080"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz')\"",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+    command:
+      ["redline-room", "serve", "--host", "0.0.0.0", "--port", "8080", "--instance-id", "app2"]
+
+  proxy:
+    image: caddy:2.11.7-alpine
+    depends_on:
+      app1:
+        condition: service_healthy
+      app2:
+        condition: service_healthy
+    ports:
+      - "${PROXY_HOST_PORT:-8188}:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:
