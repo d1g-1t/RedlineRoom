@@ -1,0 +1,21 @@
+{
+  "title": "Договор поставки (синтетический)",
+  "parties": [
+    {"code": "buyer", "name": "ООО \"Альфа-Синтетик\""},
+    {"code": "supplier", "name": "АО \"Бета-Тест\""}
+  ],
+  "clauses": [
+    {"heading": "Subject of the contract", "body": "The Supplier undertakes to deliver synthetic goods and the Buyer undertakes to accept and pay for them under this contract."},
+    {"heading": "Quantity and assortment", "body": "The quantity and assortment of goods are specified in specifications that form an integral part of this contract."},
+    {"heading": "Quality", "body": "The quality of goods shall comply with applicable standards and the specifications agreed by the parties."},
+    {"heading": "Price", "body": "The price of goods is set in the specification. Prices are exclusive of VAT unless stated otherwise."},
+    {"heading": "Payment terms", "body": "The Buyer shall pay invoices within thirty calendar days of delivery unless the specification provides otherwise."},
+    {"heading": "Delivery terms", "body": "Delivery is performed on FCA terms at the Supplier warehouse unless otherwise agreed in writing."},
+    {"heading": "Acceptance", "body": "The Buyer inspects goods upon receipt and notifies the Supplier of visible defects within five business days."},
+    {"heading": "Liability", "body": "A party that breaches this contract shall compensate proven direct damages of the other party."},
+    {"heading": "Force majeure", "body": "Neither party is liable for failure caused by force majeure events beyond reasonable control."},
+    {"heading": "Confidentiality", "body": "Each party shall keep confidential commercial information received from the other party during performance."},
+    {"heading": "Dispute resolution", "body": "Disputes are resolved by negotiation; failing that, by the competent arbitration court at the defendant location."},
+    {"heading": "Final provisions", "body": "This contract is made in two counterparts of equal legal force. Amendments are valid only in writing."}
+  ]
+}

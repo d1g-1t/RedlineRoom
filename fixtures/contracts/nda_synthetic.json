@@ -1,0 +1,15 @@
+{
+  "title": "NDA (synthetic)",
+  "parties": [
+    {"code": "discloser", "name": "ООО \"Альфа-Синтетик\""},
+    {"code": "recipient", "name": "АО \"Бета-Тест\""}
+  ],
+  "clauses": [
+    {"heading": "Definitions", "body": "Confidential Information means non-public information marked confidential or reasonably understood as such."},
+    {"heading": "Obligations", "body": "The Recipient shall not disclose Confidential Information to third parties without prior written consent."},
+    {"heading": "Exceptions", "body": "Obligations do not apply to information that is public, independently developed, or required by law."},
+    {"heading": "Term", "body": "Confidentiality obligations survive for three years after termination of discussions."},
+    {"heading": "Return", "body": "Upon request the Recipient returns or destroys Confidential Information and confirms in writing."},
+    {"heading": "Governing law", "body": "This NDA is governed by the laws of the Russian Federation."}
+  ]
+}
