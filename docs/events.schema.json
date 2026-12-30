@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://redlineroom.local/events.schema.json",
+  "title": "RedlineRoom room event",
+  "type": "object",
+  "required": ["type", "room_id", "at", "data"],
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "comment_created",
+        "comment_updated",
+        "comment_resolved",
+        "comment_deleted",
+        "suggestion_resolved",
+        "version_created",
+        "approval_changed",
+        "member_changed",
+        "update_rejected",
+        "room_status_changed"
+      ]
+    },
+    "room_id": { "type": "string", "format": "uuid" },
+    "at": { "type": "string", "format": "date-time" },
+    "data": { "type": "object" }
+  }
+}
